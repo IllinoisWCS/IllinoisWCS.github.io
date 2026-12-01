@@ -21,7 +21,7 @@ export default function StoryCard({ stories, onClose }) {
 
       <div className={styles.list}>
         {stories.map((story) => (
-          <article key={story._id} className={styles.story}>
+          <article key={story.notionPageId} className={styles.story}>
             <div className={styles.left}>
               <h3 className={styles.name}>{story.name || 'WCS Member'}</h3>
               <p className={styles.job}>{`${story.company}, ${story.jobTitle}`}</p>
