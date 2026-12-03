@@ -1,0 +1,148 @@
+.card {
+  position: relative;
+  width: 100%;
+  max-width: 852px;
+  margin: 0 auto;
+  color: #000000;
+  font-family: 'Zilla Slab', serif;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  max-height: 80vh;
+  overflow-y: auto;
+  border-radius: 30px;
+}
+
+.story {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  padding: 30px 35px;
+  background-color: #ffffff;
+  border-radius: 30px;
+}
+
+.left {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 14px;
+  text-align: right;
+}
+
+.name {
+  margin: 0;
+  font-size: 32px;
+  font-weight: 700;
+}
+
+.job,
+.location,
+.storyText {
+  margin: 0;
+  color: #000000;
+  font-family: 'Zilla Slab', serif;
+}
+
+.job,
+.location {
+  font-size: 20px;
+}
+
+.headshot {
+  width: 100%;
+  max-width: 260px;
+  aspect-ratio: 7 / 6;
+  margin-top: 12px;
+  object-fit: cover;
+  border-radius: 16px;
+}
+
+.location {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.pin {
+  color: #e46167;
+}
+
+.tags {
+  display: flex;
+  gap: 12px;
+}
+
+.tag {
+  padding: 6px 20px;
+  border-radius: 999px;
+  color: #ffffff;
+  font-size: 20px;
+}
+
+.year {
+  background-color: #57c3cd;
+}
+
+.storyText {
+  font-size: 14px;
+  line-height: 1.35;
+}
+
+.connect {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 22px;
+  border-radius: 999px;
+  background-color: #57c3cd;
+  color: #ffffff;
+  font-size: 20px;
+  text-decoration: none;
+}
+
+.linkedinIcon {
+  filter: brightness(0) invert(1);
+}
+
+.close {
+  position: absolute;
+  top: -14px;
+  right: -14px;
+  z-index: 1;
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 50%;
+  background-color: #ffffff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+@media (max-width: 700px) {
+  .story {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    padding: 24px;
+  }
+
+  .right {
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .name {
+    font-size: 26px;
+  }
+}
