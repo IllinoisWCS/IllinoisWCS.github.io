@@ -9,9 +9,10 @@ export default function MapFilters({ gradYears, onChange }) {
   const [gradYear, setGradYear] = useState('All');
   const [isOpen, setIsOpen] = useState(false);
   const toggleType = (value) => {
-    const nextTypes = ALL_TYPES.filter((t) => (
-      t === value ? !types.includes(t) : types.includes(t)
-    ));
+    const nextTypes = ALL_TYPES.filter((t) => {
+      if (t === value) return !types.includes(t);
+      return types.includes(t);
+    });
     setTypes(nextTypes);
     onChange({ types: nextTypes, gradYear });
   };
@@ -25,7 +26,11 @@ export default function MapFilters({ gradYears, onChange }) {
     <div className={styles.filters}>
       <div className={styles.typeRow}>
         {ALUMNI_MAP_TYPES.map(({ value, color }) => (
-          <label key={value} htmlFor={checkboxId(value)} className={styles.type}>
+          <label
+            key={value}
+            htmlFor={checkboxId(value)}
+            className={styles.type}
+          >
             <input
               id={checkboxId(value)}
               type="checkbox"
@@ -57,7 +62,9 @@ export default function MapFilters({ gradYears, onChange }) {
           >
             <option value="All">All</option>
             {gradYears.map((year) => (
-              <option key={year} value={year}>{year}</option>
+              <option key={year} value={year}>
+                {year}
+              </option>
             ))}
           </select>
         </label>

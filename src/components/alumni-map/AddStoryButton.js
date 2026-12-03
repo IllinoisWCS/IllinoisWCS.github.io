@@ -1,19 +1,23 @@
 import Image from 'next/image';
-import StyledButton from '../StyledButton';
 import styles from '@/styles/components/AddStoryButton.module.css';
 
 const STORY_FORM_URL =
   'https://possible-surf-e96.notion.site/406e552db9f280fc8b2edf24db49f7f3?pvs=105';
 
+// A real link (not a button + window.open) so people can right-click,
+// middle-click, or see the URL on hover.
 export default function AddStoryButton() {
   return (
-    <div className={styles.white}>
-      <StyledButton
-        onClick={() => window.open(STORY_FORM_URL, '_blank', 'noopener,noreferrer')}
+    <div className={styles.container}>
+      <a
+        className={styles.button}
+        href={STORY_FORM_URL}
+        target="_blank"
+        rel="noopener noreferrer"
       >
-        <h3 className={styles.label}> 
+        <h3 className={styles.label}>
           Add Your Story
-          <Image 
+          <Image
             className={styles.icon}
             src="/assets/design-vectors/externallink.svg"
             alt=""
@@ -21,7 +25,7 @@ export default function AddStoryButton() {
             height="20"
           />
         </h3>
-      </StyledButton>
+      </a>
     </div>
   );
 }

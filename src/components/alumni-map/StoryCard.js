@@ -5,7 +5,8 @@ import styles from '@/styles/components/StoryCard.module.css';
 const DEFAULT_AVATAR = '/assets/img/alumni-map/default-avatar.svg';
 
 // 'Internship' -> '#FFC077'
-const typeColor = (type) => ALUMNI_MAP_TYPES.find((t) => t.value === type)?.color;
+const typeColor = (type) =>
+  ALUMNI_MAP_TYPES.find((t) => t.value === type)?.color;
 
 export default function StoryCard({ stories, onClose }) {
   return (
@@ -20,15 +21,17 @@ export default function StoryCard({ stories, onClose }) {
       </button>
 
       <div className={styles.list}>
-        {stories.map((story) => (
-          <article key={story.notionPageId} className={styles.story}>
+        {stories.map(({ _id: id, ...story }) => (
+          <article key={id} className={styles.story}>
             <div className={styles.left}>
-              <h3 className={styles.name}>{story.name || 'WCS Member'}</h3>
-              <p className={styles.job}>{`${story.company}, ${story.jobTitle}`}</p>
+              <h3 className={styles.name}>{story.name}</h3>
+              <p className={styles.job}>
+                {story.company}, {story.jobTitle}
+              </p>
               <img
                 className={styles.headshot}
                 src={story.headshotUrl || DEFAULT_AVATAR}
-                alt=""
+                alt={`Headshot of ${story.name}`}
               />
             </div>
 

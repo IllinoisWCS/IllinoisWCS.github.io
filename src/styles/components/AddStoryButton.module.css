@@ -1,4 +1,4 @@
-.white {
+.container {
   display: flex;
   justify-content: flex-end;
   width: 100%;
@@ -7,18 +7,24 @@
   box-sizing: border-box;
 }
 
-.white button {
-  background-color: #ffffff;
-  border: none;
-  border-radius: 30px;
+/* matches the old StyledButton look: white pill that dips on hover */
+.button {
+  display: inline-block;
+  margin-top: 1rem;
   padding: 20px 50px;
+  border-radius: 30px;
+  background-color: #ffffff;
+  color: #000000;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
 }
 
-.white button::after {
-  display: none;
+.button:hover {
+  transform: translateY(8px);
 }
 
-.white h3 {
+.button h3 {
   margin: 0;
 }
 
