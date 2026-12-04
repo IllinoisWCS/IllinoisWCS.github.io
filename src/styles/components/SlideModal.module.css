@@ -81,19 +81,19 @@
   }
 }
 
-@media only screen and (max-height:530px) {
+@media only screen and (max-height: 530px) {
   .slidesFrame {
     width: 650px;
     height: 300px;
     align-items: center;
   }
   .title {
-    display:none;
+    display: none;
   }
   .closeButtonWrapper {
     display: flex;
     justify-content: center;
-    margin-top:1px;
+    margin-top: 1px;
     margin-bottom: 4px;
   }
 
@@ -111,7 +111,7 @@
   }
   .closeButton:hover {
     background-color: #f65563;
-}
+  }
 }
 
 @media only screen and (max-width: 600px) {

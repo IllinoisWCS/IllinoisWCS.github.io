@@ -399,7 +399,7 @@
 }
 
 .searchContainer .questionDropdown {
-    border: 1px solid #e2626a;
+  border: 1px solid #e2626a;
   width: 99%;
   font-family: 'Roboto', sans-serif;
 }
@@ -423,16 +423,10 @@
 
 /*this is for each question in the drop down box*/
 .dropdownQuestion {
-    font-family: 'Roboto Slab', serif;
+  font-family: 'Roboto Slab', serif;
   padding: 10px 16px;
   color: var(--wcs-blue);
   cursor: pointer;
-
-  padding: 10px 16px;
-  color: var(--wcs-blue);
-  font-family: 'Zilla Slab', serif;
-  cursor: pointer;
-  /* reset button defaults */
   background: none;
   border: none;
   width: 100%;

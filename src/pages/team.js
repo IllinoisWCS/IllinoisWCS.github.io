@@ -87,7 +87,10 @@ export default function Team() {
       <div className={styles.cards}>
         {officerData.admin
           .filter((officer) =>
-            ['President', 'Vice President', 'Secretary', 'Treasurer'].includes(officer.position))
+            ['President', 'Vice President', 'Secretary', 'Treasurer'].includes(
+              officer.position,
+            ),
+          )
           .map((officer, index) => (
             <OfficerCard
               key={index}
@@ -110,7 +113,8 @@ export default function Team() {
           committee.description,
           committee.image,
           committeeCaptions[index],
-        ))}
+        ),
+      )}
     </div>
   );
 }
