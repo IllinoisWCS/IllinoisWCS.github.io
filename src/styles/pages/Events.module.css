@@ -7,7 +7,7 @@
   margin-bottom: 4rem;
 }
 
-.descriptionContainer{
+.descriptionContainer {
   width: 80%;
   display: flex;
   justify-content: center;
@@ -45,7 +45,7 @@
   align-items: center;
   gap: 3rem;
   width: 95%;
-  flex-wrap: wrap; 
+  flex-wrap: wrap;
 }
 
 /* BIG SCREEN: alternate text/image */
@@ -61,7 +61,7 @@
 .eventWindow {
   flex: 1;
   max-width: 650px;
-  min-width: 0; 
+  min-width: 0;
 }
 
 .eventTextWindow {
@@ -106,11 +106,9 @@
   width: 340px;
   height: 240px;
   object-fit: cover;
-  flex-shrink: 1; 
+  flex-shrink: 1;
   border: 5px solid var(--wcs-pink);
 }
-
-
 
 @media (max-width: 900px) {
   .eventRow {

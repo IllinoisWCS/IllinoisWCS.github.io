@@ -1,0 +1,37 @@
+.searchBar {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  width: 100%;
+  box-sizing: border-box;
+  height: 53px;
+  padding: 0 1.5rem;
+  background: #fff;
+  border: 1px solid #000;
+  border-radius: 20px;
+}
+
+.searchBar:focus-within {
+  box-shadow: 0 0 0 2px #69c7cb;
+}
+
+.icon {
+  flex: none;
+  color: #000;
+}
+
+.input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-family: 'Roboto', sans-serif;
+  font-size: 24px;
+  color: #000;
+}
+
+.input::placeholder {
+  color: #000;
+  opacity: 1;
+}

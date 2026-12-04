@@ -28,7 +28,7 @@
       "netid": "msun55",
       "linkedin": "https://www.linkedin.com/in/michelle-sun-171239217/"
     },
-    { 
+    {
       "name": "Aditi Kumar",
       "year": "Senior",
       "major": "Computer Science",
@@ -130,7 +130,7 @@
       "name": "Saumya Agarwal",
       "year": "Senior",
       "major": "Computer Science",
-     "position": "Infrastructure Co-Chair",
+      "position": "Infrastructure Co-Chair",
       "favCodingLanguage": "Python",
       "dreamJob": "Software Engineer",
       "fact": "I ran cross country for 7 years!",
@@ -144,7 +144,7 @@
       "name": "Lilia Williams",
       "year": "Junior",
       "major": "Computer Science",
-     "position": "Mentoring Co-Chair",
+      "position": "Mentoring Co-Chair",
       "favCodingLanguage": "Java",
       "dreamJob": "Anything creative!",
       "fact": "I have a pet bird named Paprika!",
@@ -158,7 +158,7 @@
       "name": "Tanishka Suman",
       "year": "Junior",
       "major": "CS + Stats",
-     "position": "Mentoring Co-Chair",
+      "position": "Mentoring Co-Chair",
       "favCodingLanguage": "Python",
       "dreamJob": "Data Analytics",
       "fact": "I've volunteered with many different age groups.",
@@ -169,10 +169,10 @@
       "linkedin": "https://www.linkedin.com/in/tanishkasuman/"
     },
     {
-     "name": "Sara Grabowski",
+      "name": "Sara Grabowski",
       "year": "Senior",
       "major": "CS + Advertising",
-     "position": "Outreach Co-Chair",
+      "position": "Outreach Co-Chair",
       "favCodingLanguage": "C++",
       "dreamJob": "Web Designer",
       "fact": "I love crosswords!",
@@ -183,10 +183,10 @@
       "linkedin": "https://www.linkedin.com/in/sara-grabowski/"
     },
     {
-       "name": "Aisvarya Nagapudi",
+      "name": "Aisvarya Nagapudi",
       "year": "Sophomore",
       "major": "CS + Economics",
-     "position": "Outreach Co-Chair",
+      "position": "Outreach Co-Chair",
       "favCodingLanguage": "Python",
       "dreamJob": "Software Engineer at a FinTech firm",
       "fact": "I once had a near-death experience while driving in Hawaii!",
@@ -197,10 +197,10 @@
       "linkedin": "https://www.linkedin.com/in/aisvaryan/"
     },
     {
-     "name": "Ash Kansal",
+      "name": "Ash Kansal",
       "year": "Sophomore",
       "major": "CS + Education",
-     "position": "Social Co-Chair",
+      "position": "Social Co-Chair",
       "favCodingLanguage": "Java",
       "dreamJob": "I would love to work on the software they use for f1 cars or create fun learning tools",
       "fact": "I once read 110 books in one year!",
@@ -211,10 +211,10 @@
       "linkedin": "https://www.linkedin.com/in/mahika-kansal-7ba955310/"
     },
     {
-       "name": "Disha Dayalan",
+      "name": "Disha Dayalan",
       "year": "Sophomore",
       "major": "CS + Philosophy",
-     "position": "Social Co-Chair",
+      "position": "Social Co-Chair",
       "favCodingLanguage": "Python",
       "dreamJob": "Creative Technologist or HCI researcher",
       "fact": "I have a black belt in karate",
@@ -225,10 +225,10 @@
       "linkedin": "https://www.linkedin.com/in/disha-dayalan/"
     },
     {
-       "name": "Amy Wang",
+      "name": "Amy Wang",
       "year": "Sophomore",
       "major": "Information Sciences",
-     "position": "Marketing Chair",
+      "position": "Marketing Chair",
       "favCodingLanguage": "Java",
       "dreamJob": "UX Designer",
       "fact": "I’ve gotten 7 parking tickets 😔",

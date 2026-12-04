@@ -1,0 +1,38 @@
+.pills {
+  display: flex;
+  gap: 1rem;
+}
+
+.pill {
+  min-width: 104px;
+  height: 34px;
+  padding: 0 0.75rem;
+  border: 1px solid;
+  border-radius: 6px;
+  font-family: 'Roboto Mono', monospace;
+  font-size: 15px;
+  cursor: pointer;
+  /* inactive look (from Figma's greyed "Unanswered" pill) */
+  background: #b9b9b9;
+  border-color: #e4e4e4;
+  color: #4a4a4a;
+}
+
+.pill:focus-visible {
+  outline: 3px solid #69c7cb;
+  outline-offset: 2px;
+}
+
+/* active looks */
+.answered[aria-pressed='true'] {
+  background: #c4ffb0;
+  border-color: #63a223;
+  color: #63a223;
+}
+
+/* Figma only shows Unanswered greyed out, so its active colour is a pick */
+.unanswered[aria-pressed='true'] {
+  background: #ffd2eb;
+  border-color: #c85092;
+  color: #c85092;
+}

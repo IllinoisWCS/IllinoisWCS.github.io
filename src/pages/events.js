@@ -4,12 +4,9 @@ import styles from '@/styles/pages/Events.module.css';
 import events from '@/data/events.json';
 
 function Events() {
-  // determine current season
-  const month = new Date().getMonth(); // 0–11
-  const isFall = month >= 8 && month <= 11; // June–Dec
+  const month = new Date().getMonth();
+  const isFall = month >= 8 && month <= 11;
   const isSpring = month >= 0 && month <= 4;
-  // can test:
-  // const isFall = true
 
   let currentSeason = null;
   let nextSeason = null;

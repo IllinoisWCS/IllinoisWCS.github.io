@@ -47,7 +47,8 @@ export default function UpcomingEventsSection() {
       if (officer) {
         rows.forEach(({ officers }) => {
           officers.forEach((name) =>
-            uniqueNames.add(`${shortenName(name)} (Officer)`));
+            uniqueNames.add(`${shortenName(name)} (Officer)`),
+          );
         });
       } else {
         rows.forEach(({ committees }) => {
@@ -67,9 +68,11 @@ export default function UpcomingEventsSection() {
         return;
       }
       const officers = filteredData.flatMap(({ rows }) =>
-        getUniqueNames(rows, true));
+        getUniqueNames(rows, true),
+      );
       const committees = filteredData.flatMap(({ rows }) =>
-        getUniqueNames(rows, false));
+        getUniqueNames(rows, false),
+      );
       setUniqueOfficers(officers);
       setUniqueCommittees(committees);
     }

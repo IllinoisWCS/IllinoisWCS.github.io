@@ -21,7 +21,9 @@
   max-height: 0;
   opacity: 0;
   overflow: hidden;
-  transition: max-height 0.3s ease-out, opacity 0.2s ease-out;
+  transition:
+    max-height 0.3s ease-out,
+    opacity 0.2s ease-out;
 }
 
 .open {
@@ -38,7 +40,7 @@
   white-space: nowrap;
   border-bottom: solid var(--light-pink);
 }
-.dropdownItem:last-child{
+.dropdownItem:last-child {
   border-bottom: none;
 }
 .dropdownItem:hover {

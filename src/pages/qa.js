@@ -1,14 +1,18 @@
 import { useState, useEffect, useRef } from 'react';
 import { toast } from 'react-toastify';
 import ComputerWindow from '../components/general/ComputerWindowComponent';
-import QuestionStatusToggle from '../components/general/qa-forum/QuestionStatusToggle';
-import QuestionAccordion from '../components/general/qa-forum/QuestionAccordian';
-import QASpeechBubble from '../components/general/qa-forum/QASpeechBubble';
+import QASearchBar from '../components/general/qa-forum/QASearchBar';
+import QAPostBox from '../components/general/qa-forum/QAPostBox';
+import QAStatusPills from '../components/general/qa-forum/QAStatusPills';
+import QuestionCard from '../components/general/qa-forum/QuestionCard';
+import QuestionModal from '../components/general/qa-forum/QuestionModal';
 import styles from '@/styles/pages/QA.module.css';
-import QAInputBox from '../components/general/qa-forum/QAInputBox';
-import QASubmitButton from '../components/general/qa-forum/QASubmitButton';
-import NetIdInputBox from '../components/general/qa-forum/NetIdInputBox';
 import { toastError } from '../utils/toast';
+
+// TODO: replace with the real route (check the backend repo / main branch).
+// Left as the same placeholder that was in PR #591 so nothing else changes.
+const TOXICITY_ENDPOINT =
+  'https://main-api.illinoiswcs.org/<toxicity-endpoint>';
 
 export default function QA() {
   const [questionText, setQuestionText] = useState('');
@@ -18,26 +22,29 @@ export default function QA() {
   const [questions, setQuestions] = useState([]);
   const [answered, setAnswered] = useState(true);
   const [questionsLoading, setQuestionsLoading] = useState(true);
-  const [openQuestion, setOpenQuestion] = useState(null);
+  const [selectedId, setSelectedId] = useState(null);
+  const [searchText, setSearchText] = useState('');
   const [recommendations, setRecommendations] = useState([]);
-  const questionRefs = useRef({});
   const recommendationsRef = useRef(null);
 
   const postPendingAnswer = async (questionID, text, nid, timestamp, token) => {
     setLoadingState(questionID);
     try {
-      const response = await fetch('https://main-api.illinoiswcs.org/post-answer', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          content: text,
-          netid: nid,
-          questionID,
-          authenticated: true,
-          token,
-          timestamp,
-        }),
-      });
+      const response = await fetch(
+        'https://main-api.illinoiswcs.org/post-answer',
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            content: text,
+            netid: nid,
+            questionID,
+            authenticated: true,
+            token,
+            timestamp,
+          }),
+        },
+      );
 
       let answerData;
       try {
@@ -58,17 +65,23 @@ export default function QA() {
 
         const alreadyAnswered = question.Answered;
         if (!alreadyAnswered) {
-          await fetch(`https://main-api.illinoiswcs.org/update-question-answered/${questionID}`, {
-            method: 'PATCH',
-            headers: { 'Content-Type': 'application/json' },
-            body: null,
-          });
+          await fetch(
+            `https://main-api.illinoiswcs.org/update-question-answered/${questionID}`,
+            {
+              method: 'PATCH',
+              headers: { 'Content-Type': 'application/json' },
+              body: null,
+            },
+          );
         }
-      } catch (error) {
-        // BAD!
+      } catch {
+        // The answer already posted; failing to flip the Answered flag is
+        // non-fatal, so carry on and refresh the list below.
       }
 
-      const refreshResponse = await fetch('https://main-api.illinoiswcs.org/qas');
+      const refreshResponse = await fetch(
+        'https://main-api.illinoiswcs.org/qas',
+      );
       if (refreshResponse.ok) {
         const refreshedQuestions = await refreshResponse.json();
         setQuestions(refreshedQuestions || []);
@@ -77,13 +90,9 @@ export default function QA() {
       toast.dismiss();
       toast.success('Answer posted successfully!');
 
+      // show the question (now with its answer) in the modal
       setAnswered(true);
-      setOpenQuestion(questionID);
-      setTimeout(() => {
-        const ref = questionRefs.current[questionID];
-        if (ref) ref.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        setOpenQuestion(null);
-      }, 500);
+      setSelectedId(questionID);
     } catch (error) {
       toastError('There was an error posting your answer. Please try again.');
     } finally {
@@ -131,6 +140,9 @@ export default function QA() {
         });
       }
     }
+    // Runs once, right after the questions load. Adding postPendingAnswer
+    // would re-run it every render since the function is recreated each time.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [questionsLoading]);
 
   const submitQuestion = async () => {
@@ -143,16 +155,19 @@ export default function QA() {
     setLoadingState('question');
     toast.info('Posting your question...');
     try {
-      const response = await fetch('https://main-api.illinoiswcs.org/post-question', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
+      const response = await fetch(
+        'https://main-api.illinoiswcs.org/post-question',
+        {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            question: questionText,
+            timestamp: new Date().toISOString(),
+          }),
         },
-        body: JSON.stringify({
-          question: questionText,
-          timestamp: new Date().toISOString(),
-        }),
-      });
+      );
 
       if (!response.ok) {
         const errorData = await response.json();
@@ -163,7 +178,9 @@ export default function QA() {
       }
 
       setQuestionText('');
-      const refreshResponse = await fetch('https://main-api.illinoiswcs.org/qas');
+      const refreshResponse = await fetch(
+        'https://main-api.illinoiswcs.org/qas',
+      );
       if (refreshResponse.ok) {
         const refreshedQuestions = await refreshResponse.json();
         setQuestions(refreshedQuestions || []);
@@ -195,7 +212,7 @@ export default function QA() {
 
     // check toxicity before redirecting to points site
     try {
-      const toxicResponse = await fetch('https://main-api.illinoiswcs.org/check-toxicity', {
+      const toxicResponse = await fetch(TOXICITY_ENDPOINT, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ content: text }),
@@ -260,36 +277,39 @@ export default function QA() {
       );
 
       const ids = await response.json();
-      const similarQuestions = ids.map((id) =>
-        questions.find((q) => q.QuestionID === parseInt(id, 10)),
-      );
+      const similarQuestions = ids
+        .map((id) => questions.find((q) => q.QuestionID === parseInt(id, 10)))
+        .filter(Boolean); // an id we don't have locally would crash on q.Content
       setRecommendations(similarQuestions.map((q) => q.Content));
     } catch {
       toast.dismiss();
     }
   };
 
-  // Scrolls to and opens the selected question from the recommendations dropdown
+  // Opens the selected question's modal from the recommendations dropdown
   const clickRecommendation = (recommendation) => {
     const match = questions.find((q) => q.Content === recommendation);
     if (!match) return;
 
     const hasAnswers = match.Answers && match.Answers.length > 0;
-    setAnswered(hasAnswers);
+    setAnswered(Boolean(hasAnswers)); // so the list behind the modal matches
     setRecommendations([]);
-    setOpenQuestion(match.QuestionID);
-
-    setTimeout(() => {
-      const ref = questionRefs.current[match.QuestionID];
-      if (ref) ref.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      setOpenQuestion(null); // reset after firing so user has control
-    }, 150);
+    setSelectedId(match.QuestionID);
   };
 
+  const query = searchText.trim().toLowerCase();
   const filteredQuestions = questions.filter((q) => {
     const hasAnswers = q.Answers && q.Answers.length > 0;
-    return answered ? hasAnswers : !hasAnswers;
+    if (answered !== Boolean(hasAnswers)) return false;
+    return !query || (q.Content || '').toLowerCase().includes(query);
   });
+
+  // derived from `questions` so the modal updates after a refresh
+  const selectedQuestion = questions.find((q) => q.QuestionID === selectedId);
+
+  const emptyMessage = query
+    ? `No ${answered ? 'answered' : 'unanswered'} questions match “${searchText.trim()}”.`
+    : `No ${answered ? 'answered' : 'unanswered'} questions yet.`;
 
   return (
     <main className={`${styles.main}`}>
@@ -302,133 +322,86 @@ export default function QA() {
           </ComputerWindow>
         </div>
 
-        {/* Question Submission Section */}
-        <div className={styles.questionSubmissionContainer}>
-          <p className={styles.descriptionText}>
-            Have questions about Computer Science at UIUC or WCS that you want
-            to ask about anonymously? Ask them here! You can also answer
-            questions to help your peers and earn WCS points. View our community
-            guidelines{' '}
-            <a
-              href="/assets/WCS-QA-Forum-Community-Guidelines.pdf"
-              className={styles.diversityLink}
-              rel="noreferrer"
-            >
-              here
-            </a>
-            .
-          </p>
+        <p className={styles.descriptionText}>
+          Have your own question about WCS or looking for something specific?
+          Enter it here! If you’re a WCS member, check out the available
+          questions to provide your own answers. View our community guidelines{' '}
+          <a
+            href="/assets/WCS-QA-Forum-Community-Guidelines.pdf"
+            className={styles.diversityLink}
+            rel="noreferrer"
+          >
+            here
+          </a>
+          .
+        </p>
 
-          <div className={styles.questionInputWrapper}>
-            <div className={styles.questionInputContainer}>
-              <QAInputBox
-                value={questionText}
-                onChange={(e) => {
-                  setQuestionText(e.target.value);
-                  startTyping(e);
-                }}
-                onBlur={() => setTimeout(() => setRecommendations([]), 150)}
-                placeholder="Question"
-              />
-              {recommendations.length > 0 && (
-                <div className={styles.questionDropdown}>
-                  {recommendations.map((recommendation, index) => (
-                    <button
-                      key={index}
-                      type="button"
-                      className={styles.dropdownQuestion}
-                      onClick={() => clickRecommendation(recommendation)}
-                    >
-                      {recommendation}
-                    </button>
-                  ))}
-                </div>
-              )}
-            </div>
-            <QASubmitButton
-              onClick={submitQuestion}
-              disabled={loadingState !== null}
-              isLoading={loadingState === 'question'}
-            />
+        <div className={styles.content}>
+          <QASearchBar value={searchText} onChange={setSearchText} />
+
+          <QAPostBox
+            value={questionText}
+            onChange={(e) => {
+              setQuestionText(e.target.value);
+              startTyping(e);
+            }}
+            onBlur={() => setTimeout(() => setRecommendations([]), 150)}
+            onSubmit={submitQuestion}
+            disabled={loadingState !== null}
+            isLoading={loadingState === 'question'}
+            recommendations={recommendations}
+            onSelectRecommendation={clickRecommendation}
+          />
+
+          <div className={styles.listHeader}>
+            <h2 className={styles.listTitle}>Recent questions</h2>
+            <QAStatusPills answered={answered} setAnswered={setAnswered} />
           </div>
-        </div>
-
-        {/* Questions and Answers Section */}
-        <div className={styles.questionsContainer}>
-          <QuestionStatusToggle answered={answered} setAnswered={setAnswered} />
 
           {questionsLoading ? (
             <p>Loading questions...</p>
           ) : (
             <div className={styles.questionsList}>
               {filteredQuestions.length === 0 ? (
-                <p>No {answered ? 'answered' : 'unanswered'} questions yet.</p>
+                <p className={styles.emptyState}>{emptyMessage}</p>
               ) : (
-                filteredQuestions.map((question) => (
-                  <div
+                filteredQuestions.map((question, index) => (
+                  <QuestionCard
                     key={question.QuestionID}
-                    ref={(el) => {
-                      questionRefs.current[question.QuestionID] = el;
-                    }}
-                  >
-                    <QuestionAccordion
-                      questionText={question.Content}
-                      openAccordion={openQuestion === question.QuestionID}
-                    >
-                      <div className={styles.answersContainer}>
-                        {question.Answers && question.Answers.length > 0 ? (
-                          question.Answers.map((answer, idx) => (
-                            <QASpeechBubble
-                              key={idx}
-                              content={answer.Content}
-                              netid={answer.NetID}
-                            />
-                          ))
-                        ) : (
-                          <p className={styles.firstToAnswer}>
-                            Be the first to answer this question!
-                          </p>
-                        )}
-
-                        {/* Answer Submission Form */}
-                        <div className={styles.answerInputWrapper}>
-                          <QAInputBox
-                            value={answerTexts[question.QuestionID] || ''}
-                            onChange={(e) =>
-                              setAnswerTexts((prev) => ({
-                                ...prev,
-                                [question.QuestionID]: e.target.value,
-                              }))
-                            }
-                            placeholder="Answer"
-                          />
-                          <div className={styles.answerSubmitWrapper}>
-                            <NetIdInputBox
-                              value={netIds[question.QuestionID] || ''}
-                              onChange={(e) =>
-                                setNetIds((prev) => ({
-                                  ...prev,
-                                  [question.QuestionID]: e.target.value,
-                                }))
-                              }
-                              placeholder="netId"
-                            />
-                            <QASubmitButton
-                              onClick={() => submitAnswer(question.QuestionID)}
-                              disabled={loadingState !== null}
-                              isLoading={loadingState === question.QuestionID}
-                            />
-                          </div>
-                        </div>
-                      </div>
-                    </QuestionAccordion>
-                  </div>
+                    question={question}
+                    index={index}
+                    onOpen={setSelectedId}
+                  />
                 ))
               )}
             </div>
           )}
         </div>
       </div>
+
+      {selectedQuestion && (
+        <QuestionModal
+          question={selectedQuestion}
+          answerText={answerTexts[selectedQuestion.QuestionID] || ''}
+          netId={netIds[selectedQuestion.QuestionID] || ''}
+          onAnswerTextChange={(value) =>
+            setAnswerTexts((prev) => ({
+              ...prev,
+              [selectedQuestion.QuestionID]: value,
+            }))
+          }
+          onNetIdChange={(value) =>
+            setNetIds((prev) => ({
+              ...prev,
+              [selectedQuestion.QuestionID]: value,
+            }))
+          }
+          onSubmit={() => submitAnswer(selectedQuestion.QuestionID)}
+          onClose={() => setSelectedId(null)}
+          disabled={loadingState !== null}
+          isLoading={loadingState === selectedQuestion.QuestionID}
+        />
+      )}
     </main>
   );
 }

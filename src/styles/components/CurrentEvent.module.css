@@ -105,7 +105,7 @@
   .leftContent {
     align-items: center;
     text-align: center;
-    width:80%;
+    width: 80%;
   }
 
   .buttonGroup {
@@ -121,7 +121,7 @@
   .registerBtn {
     width: 60%;
     max-width: 300px;
-    
+
     display: flex;
     justify-content: center;
     align-items: center;

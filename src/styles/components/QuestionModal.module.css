@@ -1,0 +1,287 @@
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background: rgba(0, 0, 0, 0.45);
+}
+
+.window {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 749px;
+  max-height: calc(100vh - 2rem);
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid #000;
+  border-radius: 20px;
+  outline: none;
+}
+
+.titleBar {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 46px;
+  padding: 0 14px;
+  background: #69c7cb;
+  border-bottom: 1px solid #000;
+}
+
+.dot {
+  width: 17px;
+  height: 17px;
+  padding: 0;
+  border: 1px solid rgba(0, 0, 0, 0.35);
+  border-radius: 50%;
+}
+
+.dotClose {
+  background: #ff5f57;
+  cursor: pointer;
+}
+
+.dotClose:hover {
+  filter: brightness(0.9);
+}
+
+.dotClose:focus-visible {
+  outline: 2px solid #000;
+  outline-offset: 2px;
+}
+
+.dotMinimize {
+  background: #febc2e;
+}
+
+.dotMaximize {
+  background: #28c840;
+}
+
+.body {
+  overflow-y: auto;
+  padding: 1.25rem 1.5rem 1.5rem;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.badge {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  background: #ffd2eb;
+  border: 1px solid #c85092;
+  border-radius: 6px;
+  color: #c85092;
+  font-family: 'Roboto Slab', serif;
+  font-size: 32px;
+}
+
+.title {
+  margin: 0;
+  font-family: 'Roboto Slab', serif;
+  font-size: 32px;
+  font-weight: 400;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+/* vertical timeline */
+.thread {
+  position: relative;
+  margin: 0.75rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.thread::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 30px;
+  left: 18px; /* centre of the 17px nodes (10px inset + 8px) */
+  width: 1px;
+  background: #000;
+}
+
+.item {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 0.75rem 0 0.75rem 10px;
+}
+
+.node {
+  position: relative; /* sits above the line */
+  flex: none;
+  width: 17px;
+  height: 17px;
+  margin-top: 0.7rem;
+  background: #ffd2eb;
+  border: 1px solid #c85092;
+  border-radius: 50%;
+}
+
+.bubble {
+  position: relative;
+  min-width: 0;
+  max-width: calc(100% - 3rem);
+  padding: 0.55rem 0.9rem 1rem;
+  background: #fdeff7;
+  border: 1px solid #f29ecc;
+  border-radius: 6px;
+}
+
+.bubbleText {
+  margin: 0;
+  font-family: 'Roboto', sans-serif;
+  font-size: 16px;
+  overflow-wrap: anywhere;
+}
+
+.stamp {
+  position: absolute;
+  right: 6px;
+  bottom: 3px;
+  font-family: 'Roboto', sans-serif;
+  font-size: 10px;
+  color: #333;
+}
+
+.empty {
+  margin: 0.6rem 0 0;
+  font-family: 'Roboto', sans-serif;
+  color: #666;
+}
+
+.form {
+  flex: 1;
+  min-width: 0;
+  padding: 0.6rem 0.9rem;
+  background: #fdeff7;
+  border: 1px solid #f29ecc;
+  border-radius: 6px;
+}
+
+.form:focus-within {
+  box-shadow: 0 0 0 2px #f29ecc;
+}
+
+.textarea {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  border: none;
+  outline: none;
+  resize: none;
+  background: transparent;
+  font-family: 'Roboto', sans-serif;
+  font-size: 14px;
+  color: #000;
+}
+
+.textarea::placeholder {
+  color: #7f7f7f;
+}
+
+.formActions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.75rem;
+}
+
+.netId {
+  width: 89px;
+  height: 24px;
+  box-sizing: border-box;
+  padding: 0 0.75rem;
+  background: #fff;
+  border: none;
+  border-radius: 20px;
+  outline: none;
+  font-family: 'Roboto', sans-serif;
+  font-size: 12px;
+  color: #333;
+}
+
+.netId::placeholder {
+  color: #666;
+}
+
+.netId:focus-visible {
+  box-shadow: 0 0 0 2px #f29ecc;
+}
+
+.send {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  background: none;
+  border: none;
+  border-radius: 8px;
+  color: #1d1b20;
+  cursor: pointer;
+}
+
+.send:hover:not(:disabled) {
+  color: #e2626a;
+}
+
+.send:focus-visible {
+  outline: 3px solid #69c7cb;
+}
+
+.send:disabled {
+  cursor: default;
+  opacity: 0.6;
+}
+
+.spinner {
+  width: 20px;
+  height: 20px;
+  border: 3px solid rgba(231, 84, 128, 0.3);
+  border-top-color: var(--wcs-pink);
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 600px) {
+  .title {
+    font-size: 22px;
+  }
+
+  .header {
+    gap: 1rem;
+  }
+
+  .badge {
+    width: 40px;
+    height: 40px;
+    font-size: 24px;
+  }
+
+  .bubble {
+    max-width: 100%;
+  }
+}
