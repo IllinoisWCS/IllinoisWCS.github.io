@@ -4,8 +4,10 @@ import {
   Geographies,
   Geography,
   Annotation,
+  Marker,
 } from 'react-simple-maps';
 import styles from '@/styles/pages/AlumniMap.module.css';
+import ALUMNI_MAP_TYPES from '@/data/alumniMapTypes';
 
 const STATE_ABBREVIATIONS = {
   Alabama: 'AL',
@@ -85,7 +87,53 @@ const getShade = (count) => {
   if (count >= 1) return 1;
   return 0;
 };
-export default function USMap({ stories }) {
+// 'Internship' -> '#FFC077'
+const typeColor = (type) =>
+  ALUMNI_MAP_TYPES.find((t) => t.value === type)?.color ?? '#E46167';
+
+// groups stories with the same City + State into one pin.
+// Stories without coordinates are skipped (they still count for shading).
+const groupByCity = (stories) => {
+  const groups = {};
+  stories.forEach((story) => {
+    if (typeof story.lat !== 'number' || typeof story.long !== 'number') return;
+    const key = `${story.city}, ${story.state}`;
+    if (!groups[key]) {
+      groups[key] = { key, coordinates: [story.long, story.lat], stories: [] };
+    }
+    groups[key].stories.push(story);
+  });
+  return Object.values(groups);
+};
+
+// where each pin sits inside a cluster, based on how many pins it has
+const CLUSTER_OFFSETS = {
+  1: [[0, 0]],
+  2: [
+    [-5, -2],
+    [5, 2],
+  ],
+  3: [
+    [3, -6],
+    [-5, 0],
+    [5, 4],
+  ],
+};
+
+// one teardrop pin with its tip at (x, y)
+function Pin({ color, x, y }) {
+  return (
+    <g transform={`translate(${x}, ${y})`}>
+      <path
+        className={styles.pinShape}
+        d="M0 0 C-3 -5 -9 -10 -9 -16 A9 9 0 0 1 9 -16 C9 -10 3 -5 0 0 Z"
+        fill={color}
+      />
+      <circle cx="0" cy="-16" r="3.5" className={styles.pinHole} />
+    </g>
+  );
+}
+export default function USMap({ stories, onSelectCity }) {
   const countByState = {};
   stories.forEach((story) => {
     countByState[story.state] = (countByState[story.state] || 0) + 1;
@@ -162,6 +210,56 @@ export default function USMap({ stories }) {
             </>
           )}
         </Geographies>
+        {groupByCity(stories).map((group) => {
+          const count = group.stories.length;
+          const shown = group.stories.slice(0, 3);
+          const offsets = CLUSTER_OFFSETS[shown.length];
+          const open = () => onSelectCity(group.stories);
+
+          return (
+            <Marker
+              key={group.key}
+              coordinates={group.coordinates}
+              className={styles.marker}
+              onClick={open}
+              onKeyDown={(event) => {
+                if (event.key === 'Enter' || event.key === ' ') {
+                  event.preventDefault();
+                  open();
+                }
+              }}
+              role="button"
+              tabIndex={0}
+              aria-label={`${group.key}: ${count} ${
+                count === 1 ? 'story' : 'stories'
+              }`}
+            >
+              {count > 1 && (
+                <circle cx="0" cy="-12" r="22" className={styles.clusterBg} />
+              )}
+              {shown.map(({ _id: id, type }, i) => (
+                <Pin
+                  key={id}
+                  color={typeColor(type)}
+                  x={offsets[i][0]}
+                  y={offsets[i][1]}
+                />
+              ))}
+              {count >= 4 && (
+                <g transform="translate(16, -32)">
+                  <circle r="9" className={styles.badge} />
+                  <text
+                    className={styles.badgeText}
+                    textAnchor="middle"
+                    dominantBaseline="central"
+                  >
+                    {count}
+                  </text>
+                </g>
+              )}
+            </Marker>
+          );
+        })}
       </ComposableMap>
     </div>
   );
