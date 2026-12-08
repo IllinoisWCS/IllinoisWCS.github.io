@@ -35,13 +35,142 @@
   font-family: 'Zilla Slab', serif;
   font-size: 12px;
   font-weight: 600;
-  fill: #E46167;
+  fill: #e46167;
   pointer-events: none;
   user-select: none;
 }
 
+.shade0 {
+  fill: #97f2f7;
+}
+.shade1 {
+  fill: #72e9f0;
+}
+.shade2 {
+  fill: #32dfe8;
+}
 
-.shade0 { fill: #97f2f7; }
-.shade1 { fill: #72e9f0; }
-.shade2 { fill: #32dfe8; }
+/* pins */
+.marker {
+  cursor: pointer;
+  outline: none;
+}
 
+.pinShape {
+  stroke: #ffffff;
+  stroke-width: 1.5;
+  filter: drop-shadow(0 1px 1.5px rgba(0, 0, 0, 0.3));
+}
+
+.pinHole {
+  fill: #cccccc;
+  stroke: #ffffff;
+  stroke-width: 1.5;
+}
+
+.marker:focus-visible .pinShape {
+  stroke: #00c4cc;
+  stroke-width: 2.5;
+}
+
+.clusterBg {
+  fill: #ffffff;
+  opacity: 0.85;
+  filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.2));
+}
+
+.badge {
+  fill: #00c4cc;
+  stroke: #ffffff;
+  stroke-width: 1.5;
+}
+
+.badgeText {
+  fill: #ffffff;
+  font-family: 'Zilla Slab', serif;
+  font-size: 10px;
+  font-weight: 700;
+  pointer-events: none;
+}
+
+/* Add Your Story, bottom right under the map */
+.addStory {
+  width: 100%;
+  max-width: 1100px;
+  padding: 0 1rem;
+  box-sizing: border-box;
+  display: flex;
+  justify-content: flex-end;
+  margin-top: -1.5rem;
+}
+
+/* story popup */
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.backdrop {
+  position: absolute;
+  inset: 0;
+  border: none;
+  padding: 0;
+  background: rgba(255, 255, 255, 0.6);
+  color: #000000;
+  cursor: pointer;
+}
+
+.dialog {
+  position: relative;
+  width: min(900px, 100%);
+  max-height: 85vh;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  border-radius: 1.5rem;
+  /* thin, see-through scrollbar */
+  scrollbar-width: thin;
+  scrollbar-color: rgba(0, 0, 0, 0.25) transparent;
+  padding: 1rem;
+}
+
+.dialog::-webkit-scrollbar {
+  width: 6px;
+}
+
+.dialog::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.dialog::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.25);
+  border-radius: 999px;
+}
+
+/* never let the card be wider than the popup */
+.dialog > * {
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.addStory a {
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease;
+}
+
+.addStory a:hover,
+.addStory a:focus-visible {
+  transform: scale(1.04);
+  opacity: 0.85;
+}
+
+/* the story card's × button: always dark text, even in dark mode */
+.dialog button[aria-label='Close'] {
+  color: #000000;
+}
